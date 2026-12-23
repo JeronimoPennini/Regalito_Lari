@@ -3,205 +3,364 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Papiro Imprimible — El mapa de nuestros recuerdos</title>
+  <title>Papiro Pirata Imprimible — El mapa de nuestros recuerdos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Great+Vibes&family=Pirata+One&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
     body {
       margin: 0;
-      padding: 2rem 1rem 3rem;
-      background: #231C18;
+      padding: 2rem 1rem 3.5rem;
+      background:
+        radial-gradient(circle at top, #36281F 0%, #1B1410 70%);
       font-family: 'Cormorant Garamond', Georgia, serif;
-      color: #45372F;
+      color: #3D2B1F;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2rem;
+      gap: 2.25rem;
     }
 
+    /* Barra de herramientas (solo pantalla) */
     .print-toolbar {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.7rem;
       text-align: center;
       color: #E8D8BD;
-      max-width: 680px;
+      max-width: 720px;
     }
 
     .print-toolbar p {
       margin: 0;
-      font-size: 1rem;
-      opacity: 0.9;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      opacity: 0.92;
     }
 
     .print-btn {
-      padding: 0.75rem 1.6rem;
+      padding: 0.8rem 1.8rem;
       border-radius: 999px;
-      border: 1.5px solid #B99A61;
-      background: #773F46;
+      border: 2px solid #C8A464;
+      background: linear-gradient(180deg, #8A454D 0%, #6A2E35 100%);
       color: #FBF4E9;
-      font-family: inherit;
-      font-size: 1.1rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.98rem;
       font-weight: 700;
+      letter-spacing: 0.06em;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    /* Hoja de papiro */
+    .print-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    /* Hoja de papiro pirata */
     .papyrus-sheet {
-      width: min(760px, 100%);
-      min-height: 460px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255, 249, 236, 0.55), transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(164, 130, 86, 0.28), transparent 60%),
-        #E8D8BD;
-      border: 2px solid #B99A61;
-      border-radius: 10px;
-      padding: 2.5rem 2.4rem;
+      width: min(820px, 100%);
+      min-height: 520px;
+      background-color: #E5CFA8;
+      background-image:
+        radial-gradient(ellipse at 15% 18%, rgba(255, 248, 228, 0.6) 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 82%, rgba(139, 98, 52, 0.34) 0%, transparent 50%),
+        radial-gradient(circle at 12% 88%, rgba(120, 78, 36, 0.25) 0%, transparent 35%),
+        radial-gradient(circle at 88% 12%, rgba(120, 78, 36, 0.22) 0%, transparent 32%),
+        radial-gradient(circle at 50% 50%, transparent 55%, rgba(84, 52, 24, 0.35) 100%),
+        url('../assets/backgrounds/parchment-texture.jpg');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: normal, normal, normal, normal, normal, multiply;
+      border: 3px solid #6E4B28;
+      border-radius: 6px;
+      padding: 2.6rem 3rem;
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
+      overflow: hidden;
       box-shadow:
-        inset 0 0 45px rgba(102, 74, 42, 0.28),
-        0 22px 55px rgba(0, 0, 0, 0.45);
+        inset 0 0 55px rgba(74, 45, 18, 0.45),
+        inset 0 0 12px rgba(48, 27, 10, 0.35),
+        0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
-    .papyrus-sheet::before {
-      content: '';
+    /* Marco cartográfico doble con escala náutica */
+    .chart-border-outer {
       position: absolute;
       inset: 14px;
-      border: 1.5px dashed rgba(119, 63, 70, 0.35);
-      border-radius: 6px;
+      border: 2px solid rgba(74, 45, 20, 0.72);
       pointer-events: none;
+    }
+
+    .chart-border-inner {
+      position: absolute;
+      inset: 21px;
+      border: 1.5px dashed rgba(119, 63, 70, 0.48);
+      pointer-events: none;
+    }
+
+    /* Esquineros ornamentales */
+    .corner {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      color: #5E3B1E;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .corner-tl { top: 18px; left: 18px; }
+    .corner-tr { top: 18px; right: 18px; transform: scaleX(-1); }
+    .corner-bl { bottom: 18px; left: 18px; transform: scaleY(-1); }
+    .corner-br { bottom: 18px; right: 18px; transform: scale(-1, -1); }
+
+    /* Rosa de los vientos de fondo (marca de agua) */
+    .watermark-compass {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      opacity: 0.08;
+      color: #3D2512;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Ruta punteada de mapa del tesoro de fondo */
+    .treasure-route-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sheet-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
     }
 
     .sheet-label {
       position: absolute;
-      top: -12px;
+      top: -13px;
       left: 50%;
       transform: translateX(-50%);
-      background: #45372F;
-      color: #E8D8BD;
-      padding: 0.15rem 0.9rem;
+      background: #3D2B1F;
+      color: #F3E3C3;
+      padding: 0.2rem 1rem;
       border-radius: 999px;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      border: 1px solid #B99A61;
+      border: 1.5px solid #C8A464;
+      z-index: 3;
+      white-space: nowrap;
     }
 
-    /* Cara exterior del papiro (cuando está enrollado) */
-    .wax-crest {
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #9E4B55, #773F46 60%, #4E2228 100%);
-      border: 2px solid rgba(255, 224, 189, 0.4);
-      box-shadow: 0 8px 18px rgba(55, 20, 24, 0.4);
+    /* Sello de lacre pirata */
+    .wax-seal-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      margin-bottom: 0.75rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #F4D8B0;
-      font-size: 1.9rem;
-      margin-bottom: 1.1rem;
+      filter: drop-shadow(0 6px 10px rgba(48, 18, 20, 0.45));
+    }
+
+    .wax-seal-svg {
+      width: 100%;
+      height: 100%;
     }
 
     .eyebrow {
-      font-size: 0.9rem;
-      letter-spacing: 0.2em;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: #773F46;
-      font-weight: 700;
-      margin: 0 0 0.5rem;
+      color: #773239;
+      font-weight: 800;
+      margin: 0 0 0.45rem;
     }
 
-    .title {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.4rem, 6vw, 3.3rem);
+    .pirate-title {
+      font-family: 'Pirata One', Georgia, serif;
+      font-size: clamp(2.5rem, 5.5vw, 3.6rem);
       font-weight: 400;
-      margin: 0 0 0.55rem;
-      color: #45372F;
-      line-height: 1.15;
+      margin: 0 0 0.45rem;
+      color: #2E1E12;
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+      text-shadow: 0 1px 0 rgba(255, 248, 232, 0.6);
+    }
+
+    .pirate-title--inner {
+      font-size: clamp(2.1rem, 4.6vw, 2.9rem);
+      margin-bottom: 0.3rem;
     }
 
     .subtitle {
       font-style: italic;
-      font-size: 1.25rem;
-      color: #5C493F;
+      font-size: 1.24rem;
+      line-height: 1.5;
+      color: #4A3525;
       margin: 0;
-      max-width: 480px;
+      max-width: 540px;
+    }
+
+    /* Divisor náutico con ruta punteada y X */
+    .nautical-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 1.35rem 0 0.9rem;
+      width: min(420px, 85%);
+      color: #6B4423;
+    }
+
+    .nautical-divider .route-line {
+      flex: 1;
+      height: 2px;
+      border-top: 2px dashed rgba(107, 68, 35, 0.55);
+    }
+
+    .nautical-divider .x-mark {
+      font-family: 'Pirata One', Georgia, serif;
+      font-size: 1.35rem;
+      color: #822E35;
+      line-height: 1;
     }
 
     .exterior-ornament {
-      margin-top: 1.4rem;
-      font-size: 1rem;
-      letter-spacing: 0.14em;
-      color: #34483B;
-      font-weight: 700;
+      margin: 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      color: #2D4235;
+      font-weight: 800;
     }
 
-    /* Cara interior del papiro (con el QR) */
-    .qr-frame {
-      margin: 1.1rem 0;
-      padding: 1rem;
-      background: #FCF8F0;
-      border: 2px solid #B99A61;
-      border-radius: 12px;
-      box-shadow: 0 10px 24px rgba(69, 55, 47, 0.18);
+    .signature-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.75rem;
+      color: #773239;
+      margin: 0.45rem 0 0;
+    }
+
+    /* Cara interior: Marco del QR estilo carta del tesoro */
+    .qr-treasure-box {
+      position: relative;
+      margin: 0.75rem 0 0.85rem;
+      padding: 0.95rem;
+      background: #FCF7EC;
+      border: 2.5px solid #6E4B28;
+      border-radius: 10px;
+      box-shadow:
+        0 0 0 4px rgba(232, 216, 189, 0.85),
+        0 0 0 5.5px rgba(119, 63, 70, 0.45),
+        0 12px 26px rgba(48, 30, 14, 0.28);
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-width: 220px;
-      min-height: 220px;
+      min-width: 224px;
+      min-height: 224px;
     }
 
-    .qr-frame img {
-      width: 210px;
-      height: 210px;
+    .qr-badge-top {
+      position: absolute;
+      top: -12px;
+      background: #773239;
+      color: #FBF4E9;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      padding: 0.18rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid #C8A464;
+      text-transform: uppercase;
+    }
+
+    .qr-treasure-box img {
+      width: 196px;
+      height: 196px;
       display: block;
     }
 
     .qr-missing {
       font-size: 0.95rem;
-      color: #773F46;
+      color: #773239;
       max-width: 240px;
       line-height: 1.45;
     }
 
     .footer-note {
-      margin: 0.5rem 0 0;
-      font-size: 1.1rem;
-      color: #34483B;
+      margin: 0.35rem 0 0;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: #2D4235;
       font-weight: 700;
+      max-width: 640px;
+    }
+
+    .coordinates-bar {
+      margin-top: 0.75rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      color: rgba(74, 53, 37, 0.78);
+      text-transform: uppercase;
     }
 
     @media print {
       @page {
         size: A4 landscape;
-        margin: 12mm;
+        margin: 10mm;
       }
+
       body {
         background: #FFFFFF;
         padding: 0;
         gap: 0;
       }
+
       .print-toolbar,
       .sheet-label {
         display: none;
       }
+
       .papyrus-sheet {
         width: 100%;
-        height: 185mm;
-        box-shadow: none;
+        height: 188mm;
+        min-height: 0;
+        padding: 1.8rem 2.6rem;
+        box-shadow: inset 0 0 48px rgba(74, 45, 18, 0.38);
         page-break-after: always;
         break-after: page;
       }
+
       .papyrus-sheet:last-of-type {
         page-break-after: auto;
         break-after: auto;
@@ -211,44 +370,155 @@
 </head>
 <body>
   <div class="print-toolbar">
-    <button type="button" class="print-btn" onclick="window.print()">Imprimir papiro doble faz / Guardar PDF</button>
+    <button type="button" class="print-btn" onclick="window.print()">⚓ Imprimir Papiro Pirata / Guardar PDF</button>
     <p>
-      Tip: Imprimí ambas hojas en modo <strong>doble faz (voltear por borde corto)</strong> o pegalas dorso con dorso y enrollá el papiro con una cintita.
+      Tip: Imprimí ambas hojas en modo <strong>doble faz (voltear por borde corto)</strong> o pegalas dorso con dorso. Podés quemar apenas los bordes con cuidado o atarlo con hilo rústico como un mapa pirata real.
     </p>
   </div>
 
-  <!-- CARA EXTERIOR (PARA ENROLLAR) -->
+  <!-- =========================================================
+       CARA EXTERIOR (LO QUE SE VE AL ENROLLAR EL PAPIRO)
+       ========================================================= -->
   <article class="papyrus-sheet">
     <span class="sheet-label">Cara exterior del papiro</span>
-    <div class="wax-crest" aria-hidden="true">♥</div>
-    <p class="eyebrow">Para vos, mi amor</p>
-    <h1 class="title">Una aventura comienza aquí</h1>
-    <p class="subtitle">
-      Hay historias que merecen ser recorridas una vez más... Desenrollá este papiro para descubrir el mapa.
-    </p>
-    <p class="exterior-ornament">✦ EL MAPA DE NUESTROS RECUERDOS ✦</p>
+
+    <div class="chart-border-outer" aria-hidden="true"></div>
+    <div class="chart-border-inner" aria-hidden="true"></div>
+
+    <!-- Esquineros náuticos -->
+    <svg class="corner corner-tl" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M4 44 V14 C4 8 8 4 14 4 H44" stroke="currentColor" stroke-width="2" />
+      <path d="M10 34 V16 C10 12 12 10 16 10 H34" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2" />
+      <circle cx="14" cy="14" r="3" fill="currentColor" />
+    </svg>
+    <svg class="corner corner-tr" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M4 44 V14 C4 8 8 4 14 4 H44" stroke="currentColor" stroke-width="2" />
+      <path d="M10 34 V16 C10 12 12 10 16 10 H34" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2" />
+      <circle cx="14" cy="14" r="3" fill="currentColor" />
+    </svg>
+    <svg class="corner corner-bl" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M4 44 V14 C4 8 8 4 14 4 H44" stroke="currentColor" stroke-width="2" />
+      <path d="M10 34 V16 C10 12 12 10 16 10 H34" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2" />
+      <circle cx="14" cy="14" r="3" fill="currentColor" />
+    </svg>
+    <svg class="corner corner-br" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M4 44 V14 C4 8 8 4 14 4 H44" stroke="currentColor" stroke-width="2" />
+      <path d="M10 34 V16 C10 12 12 10 16 10 H34" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2" />
+      <circle cx="14" cy="14" r="3" fill="currentColor" />
+    </svg>
+
+    <!-- Rosa de los vientos de fondo -->
+    <svg class="watermark-compass" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" />
+      <circle cx="100" cy="100" r="66" stroke="currentColor" stroke-width="1" />
+      <polygon points="100,10 112,88 100,100 88,88" fill="currentColor" />
+      <polygon points="100,190 112,112 100,100 88,112" stroke="currentColor" stroke-width="1.5" />
+      <polygon points="10,100 88,88 100,100 88,112" stroke="currentColor" stroke-width="1.5" />
+      <polygon points="190,100 112,88 100,100 112,112" fill="currentColor" />
+      <polygon points="36,36 92,84 100,100 84,92" fill="currentColor" opacity="0.5" />
+      <polygon points="164,164 108,116 100,100 116,108" fill="currentColor" opacity="0.5" />
+      <polygon points="164,36 116,92 100,100 108,84" fill="currentColor" opacity="0.5" />
+      <polygon points="36,164 84,108 100,100 92,116" fill="currentColor" opacity="0.5" />
+    </svg>
+
+    <div class="sheet-content">
+      <!-- Sello de lacre pirata orgánico -->
+      <div class="wax-seal-wrap" aria-hidden="true">
+        <svg class="wax-seal-svg" viewBox="0 0 100 100">
+          <defs>
+            <radialGradient id="waxGrad" cx="38%" cy="32%" r="65%">
+              <stop offset="0%" stop-color="#A64650" />
+              <stop offset="55%" stop-color="#762C34" />
+              <stop offset="100%" stop-color="#4A171D" />
+            </radialGradient>
+          </defs>
+          <!-- Borde irregular de cera derretida -->
+          <path d="M50,6 C58,5 64,10 72,11 C80,12 87,19 90,27 C93,35 95,43 93,51 C91,59 94,68 88,75 C82,82 75,89 66,91 C57,93 48,95 40,92 C32,89 23,88 17,81 C11,74 7,65 8,55 C9,45 5,36 10,27 C15,18 22,12 31,9 C39,6 44,7 50,6 Z" fill="url(#waxGrad)" stroke="#3B1015" stroke-width="1.5" />
+          <circle cx="50" cy="50" r="31" fill="none" stroke="#DFC08D" stroke-width="1.4" opacity="0.7" />
+          <!-- Ancla + Corazón grabado en el lacre -->
+          <path d="M50 28 V68 M41 37 H59 M35 55 C35 64 42 70 50 70 C58 70 65 64 65 55 M32 57 L35 52 L39 56 M68 57 L65 52 L61 56" fill="none" stroke="#F4D8B0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="50" cy="27" r="3.5" fill="none" stroke="#F4D8B0" stroke-width="2.2" />
+        </svg>
+      </div>
+
+      <p class="eyebrow">⚓ Bitácora Secreta · Rumbo al Sur ⚓</p>
+      <h1 class="pirate-title">El Mapa del Tesoro</h1>
+      <p class="subtitle">
+        “Dicen las cartas de navegación que los mayores tesoros no son de oro, sino las historias que supimos conquistar juntos.”
+      </p>
+
+      <div class="nautical-divider" aria-hidden="true">
+        <span>⚓</span>
+        <span class="route-line"></span>
+        <span class="x-mark">✕</span>
+        <span class="route-line"></span>
+        <span>🧭</span>
+      </div>
+
+      <p class="exterior-ornament">EL MAPA DE NUESTROS RECUERDOS</p>
+    </div>
   </article>
 
-  <!-- CARA INTERIOR (CON EL CÓDIGO QR) -->
+  <!-- =========================================================
+       CARA INTERIOR (CON LA RUTA Y EL CÓDIGO QR)
+       ========================================================= -->
   <article class="papyrus-sheet">
     <span class="sheet-label">Cara interior del papiro</span>
-    <p class="eyebrow">El mapa de nuestros recuerdos</p>
-    <h2 class="title">Escaneá para comenzar</h2>
 
-    <div class="qr-frame">
-      <img
-        id="qr-img"
-        src="codigo-qr.svg"
-        alt="Código QR hacia El mapa de nuestros recuerdos"
-        onerror="this.style.display='none'; document.getElementById('qr-missing').style.display='block';"
-      />
-      <p id="qr-missing" class="qr-missing" style="display:none;">
-        Generá el QR definitivo con tu URL confirmada de GitHub Pages:<br />
-        <code>node qr/generate-qr.mjs "https://TU-USUARIO.github.io/TU-REPO/"</code>
+    <div class="chart-border-outer" aria-hidden="true"></div>
+    <div class="chart-border-inner" aria-hidden="true"></div>
+
+    <!-- Ruta punteada de mapa pirata de fondo -->
+    <svg class="treasure-route-bg" viewBox="0 0 800 500" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d="M40,420 C140,340 160,180 260,220 C340,250 320,380 410,360 C520,330 560,140 680,120 C720,115 745,105 760,90" stroke="#5E3B1E" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round" />
+      <path d="M745,75 L775,105 M775,75 L745,105" stroke="#822E35" stroke-width="5" stroke-linecap="round" />
+    </svg>
+
+    <!-- Esquineros náuticos -->
+    <svg class="corner corner-tl" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M4 44 V14 C4 8 8 4 14 4 H44" stroke="currentColor" stroke-width="2" />
+      <path d="M10 34 V16 C10 12 12 10 16 10 H34" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2" />
+      <circle cx="14" cy="14" r="3" fill="currentColor" />
+    </svg>
+    <svg class="corner corner-tr" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M4 44 V14 C4 8 8 4 14 4 H44" stroke="currentColor" stroke-width="2" />
+      <path d="M10 34 V16 C10 12 12 10 16 10 H34" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2" />
+      <circle cx="14" cy="14" r="3" fill="currentColor" />
+    </svg>
+    <svg class="corner corner-bl" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M4 44 V14 C4 8 8 4 14 4 H44" stroke="currentColor" stroke-width="2" />
+      <path d="M10 34 V16 C10 12 12 10 16 10 H34" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2" />
+      <circle cx="14" cy="14" r="3" fill="currentColor" />
+    </svg>
+    <svg class="corner corner-br" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M4 44 V14 C4 8 8 4 14 4 H44" stroke="currentColor" stroke-width="2" />
+      <path d="M10 34 V16 C10 12 12 10 16 10 H34" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2" />
+      <circle cx="14" cy="14" r="3" fill="currentColor" />
+    </svg>
+
+    <div class="sheet-content">
+      <p class="eyebrow">✦ Carta de Navegación · El Mapa de Nuestros Recuerdos ✦</p>
+      <h2 class="pirate-title pirate-title--inner">Escaneá para Zarpar</h2>
+
+      <div class="qr-treasure-box">
+        <span class="qr-badge-top">✕ Aquí empieza la ruta ✕</span>
+        <img
+          id="qr-img"
+          src="codigo-qr.svg"
+          alt="Código QR hacia El mapa de nuestros recuerdos"
+          onerror="this.style.display='none'; document.getElementById('qr-missing').style.display='block';"
+        />
+        <p id="qr-missing" class="qr-missing" style="display:none;">
+          Generá el QR definitivo con tu URL confirmada de GitHub Pages:<br />
+          <code>node qr/generate-qr.mjs "https://TU-USUARIO.github.io/TU-REPO/"</code>
+        </p>
+      </div>
+
+      <p class="footer-note">
+        Seguí cada pista, descifrá las fechas secretas en la bitácora y abrí el cofre del tesoro ♥
       </p>
+      <div class="coordinates-bar">N ✦ O — ⚓ — E ✦ S &nbsp;|&nbsp; Misión del Cofre</div>
     </div>
-
-    <p class="footer-note">Seguí las pistas, ingresá cada fecha y abrí el cofre del tesoro ♥</p>
   </article>
 </body>
 </html>

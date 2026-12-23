@@ -48,7 +48,7 @@ window.ADVENTURE_CONFIG = {
       clueType: "Recuerdo de viaje",
       clue:
         "Hemos hechos muchos viajecitos en estos años. Me gusta tanto compartir aventuras de todo tipo con vos, " +
-        "sos la mejor compañera para las aventuras. En particular hay uno que es el más especial para mí, porque " +
+        "sos la mejor compañera para las aventuras. En particular hay un viaje que es el más especial para mí, porque " +
         "conocimos lugares muy locos y distintos. La primer pista de esta búsqueda del tesoro, la vas a encontrar " +
         "en el alimento predilecto de los roedores hegemónicos que se me movían histriónicamente por todos lados, " +
         "en el lugar donde nos sacamos esta fotito :)",
