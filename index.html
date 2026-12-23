@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#45372F" />
+  <meta name="description" content="El mapa de nuestros recuerdos — Una aventura interactiva por nuestra historia." />
+  <title>El mapa de nuestros recuerdos</title>
+
+  <!-- Google Fonts: Tipografías manuscritas y serif elegantes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Pirata+One&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Icono de la pestaña -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/compass.svg" />
+
+  <!-- Estilos modulares -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- =========================================================
+       PANTALLA 1: INTRODUCCIÓN (FULLSCREEN)
+       ========================================================= -->
+  <section id="intro-screen" class="intro-screen" aria-label="Introducción de la aventura">
+    <div class="intro-bg" aria-hidden="true"></div>
+    <div class="intro-overlay" aria-hidden="true"></div>
+    <div class="intro-particles" id="intro-particles" aria-hidden="true"></div>
+
+    <main class="intro-content">
+      <div class="intro-crest" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+          <circle cx="32" cy="32" r="28" stroke="#B99A61" stroke-width="1.5" stroke-dasharray="3 3" />
+          <path d="M32 10 L36 28 L54 32 L36 36 L32 54 L28 36 L10 32 L28 28 Z" stroke="#B99A61" stroke-width="1.5" fill="rgba(185, 154, 97, 0.18)" />
+          <circle cx="32" cy="32" r="3" fill="#E8D8BD" />
+        </svg>
+      </div>
+
+      <p class="intro-recipient" id="intro-recipient">Para vos</p>
+      <h1 class="intro-title" id="intro-title">El mapa de nuestros recuerdos</h1>
+      <p class="intro-subtitle" id="intro-subtitle">
+        Hay historias que merecen ser recorridas una vez más...
+      </p>
+      <p class="intro-text" id="intro-text">
+        Preparé algo para vos. Pero para encontrarlo, vas a tener que seguir algunas pistas,
+        visitar algunos lugares y recuperar pequeños fragmentos de nuestra historia.
+      </p>
+
+      <button type="button" id="start-adventure-btn" class="btn btn-primary btn-hero">
+        <span id="start-btn-label">Comenzar aventura</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </main>
+  </section>
+
+  <!-- =========================================================
+       VISTA PRINCIPAL: AVENTURA EN PERGAMINO
+       ========================================================= -->
+  <div id="adventure-view" class="adventure-view hidden" aria-hidden="true">
+    <!-- Barra superior discreta -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button type="button" id="back-to-intro-btn" class="icon-btn" title="Volver al inicio" aria-label="Volver al inicio">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <polygon points="12,6 14,12 12,18 10,12" fill="currentColor" opacity="0.7" />
+          </svg>
+        </button>
+        <div class="top-bar-title-group">
+          <span class="top-bar-title" id="header-title">El mapa de nuestros recuerdos</span>
+          <span class="top-bar-progress-text" id="progress-summary">0 de 4 recuerdos</span>
+        </div>
+      </div>
+
+      <div class="top-bar-actions">
+        <!-- Control de música discreto -->
+        <button
+          type="button"
+          id="audio-toggle-btn"
+          class="icon-btn audio-btn"
+          title="Música de ambiente"
+          aria-label="Activar o pausar música"
+          aria-pressed="false"
+        >
+          <svg class="icon-music-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+            <line x1="3" y1="3" x2="21" y2="21" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-music-on hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="mute-toggle-btn"
+          class="icon-btn hidden"
+          title="Silenciar"
+          aria-label="Silenciar sonido"
+          aria-pressed="false"
+        >
+          <svg class="icon-unmuted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-muted hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="22" y1="9" x2="16" y2="15" stroke-linecap="round" />
+            <line x1="16" y1="9" x2="22" y2="15" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <!-- Botón discreto de reinicio -->
+        <button
+          type="button"
+          id="reset-adventure-btn"
+          class="icon-btn icon-btn-subtle"
+          title="Reiniciar aventura"
+          aria-label="Reiniciar aventura"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Indicador visual de progreso -->
+    <div class="progress-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-bar-fill"></div>
+    </div>
+
+    <main class="parchment-container">
+      <!-- =====================================================
+           SECCIÓN: MAPA DE LA AVENTURA
+           ===================================================== -->
+      <section id="map-section" class="parchment-card map-section" aria-labelledby="map-heading">
+        <div class="section-header">
+          <span class="section-eyebrow">Bitácora de viaje</span>
+          <h2 id="map-heading" class="section-title">El Mapa de la Aventura</h2>
+          <p class="section-desc">
+            Seguí la ruta señalada. Cada estación desbloqueada revela un paso más hacia tu regalo.
+          </p>
+        </div>
+
+        <div class="treasure-map-wrapper" id="treasure-map-wrapper">
+          <!-- El SVG del mapa ilustrado se renderiza dinámicamente en map.js -->
+          <div id="treasure-map-canvas" class="treasure-map-canvas"></div>
+        </div>
+
+        <div class="map-legend" aria-label="Leyenda del mapa">
+          <span class="legend-item">
+            <span class="legend-dot legend-locked"></span> Bloqueada
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot legend-available"></span> Disponible
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot legend-completed"></span> Completada
+          </span>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECCIÓN: ESTACIÓN ACTIVA Y PISTAS
+           ===================================================== -->
+      <section id="station-section" class="parchment-card station-section" aria-labelledby="station-title">
+        <!-- Navegación rápida entre estaciones -->
+        <nav id="station-tabs" class="station-tabs" aria-label="Estaciones"></nav>
+
+        <!-- Contenido de la estación seleccionada -->
+        <div id="station-card-body" class="station-card-body"></div>
+      </section>
+
+      <!-- =====================================================
+           SECCIÓN: EL REGALO FINAL (COFRE DEL TESORO)
+           ===================================================== -->
+      <section id="reward-section" class="parchment-card reward-section hidden" aria-labelledby="reward-heading">
+        <div class="reward-particles" id="reward-particles" aria-hidden="true"></div>
+
+        <div class="chest-stage" id="chest-stage">
+          <!-- Cofre del tesoro SVG animado -->
+          <svg class="treasure-chest-svg" id="treasure-chest-svg" viewBox="0 0 220 180" width="210" height="172" aria-hidden="true">
+            <!-- Resplandor interior -->
+            <ellipse class="chest-glow" cx="110" cy="95" rx="68" ry="42" fill="url(#chestGlowGrad)" opacity="0" />
+            <defs>
+              <radialGradient id="chestGlowGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFE6A3" stop-opacity="0.95" />
+                <stop offset="60%" stop-color="#B99A61" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#B99A61" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Base del cofre -->
+            <rect x="38" y="92" width="144" height="66" rx="8" fill="#5A3E2E" stroke="#3B271D" stroke-width="3" />
+            <rect x="44" y="98" width="132" height="54" rx="4" fill="#6F4D3A" />
+            <!-- Bandas metálicas base -->
+            <rect x="56" y="92" width="12" height="66" fill="#B99A61" stroke="#7A6032" stroke-width="1.5" />
+            <rect x="152" y="92" width="12" height="66" fill="#B99A61" stroke="#7A6032" stroke-width="1.5" />
+            <!-- Cerradura -->
+            <rect x="98" y="88" width="24" height="24" rx="4" fill="#D4B475" stroke="#7A6032" stroke-width="2" />
+            <circle cx="110" cy="98" r="3.5" fill="#3B271D" />
+            <path d="M108 100 L112 100 L111 107 L109 107 Z" fill="#3B271D" />
+
+            <!-- Tapa del cofre (se abre con animación) -->
+            <g class="chest-lid">
+              <path d="M36 92 C36 52, 184 52, 184 92 Z" fill="#6B4A37" stroke="#3B271D" stroke-width="3" />
+              <path d="M44 90 C44 60, 176 60, 176 90 Z" fill="#7D5842" />
+              <path d="M56 64 L68 64 L68 92 L56 92 Z" fill="#B99A61" stroke="#7A6032" stroke-width="1.5" />
+              <path d="M152 64 L164 64 L164 92 L152 92 Z" fill="#B99A61" stroke="#7A6032" stroke-width="1.5" />
+              <rect x="34" y="86" width="152" height="8" rx="3" fill="#B99A61" stroke="#7A6032" stroke-width="1.5" />
+            </g>
+          </svg>
+        </div>
+
+        <span class="section-eyebrow">Tesoro Desbloqueado</span>
+        <h2 id="reward-heading" class="section-title">FELICITACIONES ENCONTRASTE TODAS LAS FECHAS :)</h2>
+        <p class="reward-message" id="reward-message">
+          El regalito está escondido en ... (se moría) ahre
+        </p>
+
+        <!-- Mensaje oculto tras "Dar vuelta la página" -->
+        <div id="turn-page-reveal" class="turn-page-reveal hidden" aria-live="polite">
+          <p class="turn-page-location" id="turn-page-location">
+            En el bolsillo de tu campera
+            <svg class="inline-heart-icon" viewBox="0 0 24 24" width="22" height="22" fill="#773F46" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </p>
+          <p class="turn-page-love" id="turn-page-love">
+            Te amo mucho, qué lindo es compartir la vida con vos :)
+          </p>
+        </div>
+
+        <div class="reward-actions" id="reward-actions">
+          <button type="button" id="turn-page-btn" class="btn btn-primary btn-reward">
+            Dar vuelta la página →
+          </button>
+          <button type="button" id="open-album-btn" class="btn btn-secondary btn-reward">
+            Ver nuestros recuerdos
+          </button>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECCIÓN: ÁLBUM INTERACTIVO DE FOTOGRAFÍAS
+           ===================================================== -->
+      <section id="album-section" class="parchment-card album-section hidden" aria-labelledby="album-heading">
+        <div class="section-top-nav">
+          <button type="button" class="btn-link back-to-reward-btn" data-target="reward">
+            ← Volver al cofre
+          </button>
+        </div>
+
+        <div class="section-header">
+          <span class="section-eyebrow">Álbum de recuerdos</span>
+          <h2 id="album-heading" class="section-title">Nuestros Recuerdos</h2>
+        </div>
+
+        <div class="album-book" id="album-book">
+          <div class="album-page-stage" id="album-page-stage" tabindex="0" aria-label="Visor de fotografías, deslizá o usá los botones para pasar de página">
+            <!-- Las páginas Polaroid o la página final se renderizan aquí -->
+          </div>
+
+          <div class="album-controls">
+            <button type="button" id="album-prev-btn" class="btn btn-outline album-nav-btn" aria-label="Foto anterior">
+              ← Anterior
+            </button>
+            <span id="album-page-indicator" class="album-page-indicator">1 / 4</span>
+            <button type="button" id="album-next-btn" class="btn btn-outline album-nav-btn" aria-label="Foto siguiente">
+              Siguiente →
+            </button>
+          </div>
+          <div class="album-autoplay-bar">
+            <button type="button" id="album-autoplay-btn" class="btn-link album-autoplay-btn">
+              ▶ Pasar fotos automáticamente
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p id="footer-dedication">Hecho con amor para nuestra historia</p>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       MODALES (AMPLIACIÓN DE FOTO Y CONFIRMACIÓN DE REINICIO)
+       ========================================================= -->
+  <div id="photo-lightbox" class="modal hidden" role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
+    <div class="modal-backdrop" data-close-lightbox></div>
+    <div class="modal-content lightbox-content">
+      <button type="button" class="modal-close" id="close-lightbox-btn" aria-label="Cerrar ampliación">&times;</button>
+      <div class="polaroid polaroid-large">
+        <img id="lightbox-img" src="" alt="" />
+        <video id="lightbox-video" class="hidden" autoplay muted loop playsinline controls></video>
+        <div class="polaroid-meta">
+          <span class="polaroid-date" id="lightbox-date"></span>
+          <p class="polaroid-caption" id="lightbox-caption"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="reset-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-backdrop" data-close-reset></div>
+    <div class="modal-content confirm-modal-content">
+      <h3 id="reset-modal-title" class="modal-title">¿Reiniciar la aventura?</h3>
+      <p class="modal-text">
+        Se borrará tu progreso guardado en este dispositivo y volverás a la primera estación.
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="cancel-reset-btn" class="btn btn-outline">Cancelar</button>
+        <button type="button" id="confirm-reset-btn" class="btn btn-danger">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio de ambiente opcional (YouTube IFrame o archivo local) -->
+  <div id="yt-player-host" class="yt-hidden-player" aria-hidden="true"></div>
+  <div id="yt-sfx-host" class="yt-hidden-player" aria-hidden="true"></div>
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <!-- Scripts modulares en orden de dependencia -->
+  <script src="js/config.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/codes.js"></script>
+  <script src="js/clues.js"></script>
+  <script src="js/album.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

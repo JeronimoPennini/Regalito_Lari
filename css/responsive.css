@@ -1,0 +1,73 @@
+/* =========================================================
+   DISEÑO RESPONSIVE (MOBILE-FIRST & PANTALLAS GRANDES)
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .adventure-view {
+    background-attachment: scroll;
+  }
+
+  .intro-content {
+    padding: 1.75rem 1.2rem;
+  }
+
+  .parchment-container {
+    padding: 0 0.75rem;
+    margin-top: 1rem;
+    gap: 1.25rem;
+  }
+
+  .parchment-card {
+    padding: 1.35rem 1rem;
+    border-radius: 14px;
+  }
+
+  .parchment-card::before {
+    inset: 6px;
+  }
+
+  .code-input-group {
+    flex-direction: column;
+  }
+
+  .code-input-group .btn {
+    width: 100%;
+  }
+
+  .reward-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-reward {
+    width: 100%;
+  }
+
+  .letter-paper {
+    padding: 1.4rem 1.1rem;
+  }
+
+  .letter-body {
+    font-size: 1.24rem;
+  }
+
+  .album-controls {
+    gap: 0.4rem;
+  }
+
+  .album-nav-btn {
+    min-width: 96px;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .parchment-card {
+    padding: 2.2rem 2.3rem;
+  }
+
+  .station-media img {
+    height: 260px;
+  }
+}
