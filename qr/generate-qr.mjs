@@ -314,15 +314,18 @@ function encodeQR(text) {
   const fmt = ((fmtData << 10) | rem) ^ 0x5412;
 
   for (let i = 0; i < 6; i += 1) {
-    const bit = (fmt >> i) & 1;
+    const bit = (fmt >> (14 - i)) & 1;
     mat[8][i] = bit;
     mat[size - 1 - i][8] = bit;
   }
-  mat[8][7] = (fmt >> 6) & 1;
+  mat[8][7] = (fmt >> 8) & 1;
+  mat[size - 7][8] = (fmt >> 8) & 1;
   mat[8][8] = (fmt >> 7) & 1;
-  mat[7][8] = (fmt >> 8) & 1;
+  mat[8][size - 8] = (fmt >> 7) & 1;
+  mat[7][8] = (fmt >> 6) & 1;
+  mat[8][size - 7] = (fmt >> 6) & 1;
   for (let i = 9; i < 15; i += 1) {
-    const bit = (fmt >> i) & 1;
+    const bit = (fmt >> (14 - i)) & 1;
     mat[14 - i][8] = bit;
     mat[8][size - 15 + i] = bit;
   }
